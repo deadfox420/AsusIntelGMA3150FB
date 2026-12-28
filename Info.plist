@@ -33,7 +33,7 @@
 			<key>IOPCIClassMatch</key>
 			<string>0x03000000&amp;0xff000000</string>
 			<key>IOPCIPrimaryMatch</key>
-			<string>0xa0018086 0xa0028086 0xa0118086 0x0a0128086</string>
+			<string>0xa0018086 0xa0028086 0xa0118086 0xa0128086</string>
 			<key>IOProbeScore</key>
 			<integer>9001</integer>
 			<key>IOProviderClass</key>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ClaudeCodeTabState">
+    <option name="tabSessions">
+      <map>
+        <entry key="0">
+          <value>
+            <TabSessionState>
+              <option name="projectPath" value="C:\Users\RUSSIA\IdeaProjects\AsusIntelGMA3150FB" />
+              <option name="provider" value="claude" />
+              <option name="sessionId" value="e835978c-923c-486d-9d53-41d68dda237d" />
+              <option name="cwd" value="C:\Users\RUSSIA\IdeaProjects\AsusIntelGMA3150FB" />
+              <option name="model" value="claude-haiku-4-5" />
+              <option name="permissionMode" value="auto" />
+              <option name="claudeSupplierId" value="eb97298d-e54d-425f-a70c-ddc05196e39c" />
+              <option name="codexSupplierId" value="__session_supplier_unavailable__" />
+              <option name="ompApprovalMode" value="" />
+              <option name="reviewTargetId" value="357dfbe6-9770-4066-8f0f-f54081e0d752" />
+            </TabSessionState>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+</project>

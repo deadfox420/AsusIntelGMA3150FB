@@ -147,13 +147,15 @@ IOReturn	AsusIntelGMA3150FB::requestProbe	(IOOptionBits options)
 
 IOService*	AsusIntelGMA3150FB::probe			(IOService* provider, SInt32* score)
 {
-	IOLog("%s::probe(%s, %d)\n", getName(), provider->getName(), *score);
-	// primary hw setup/init in enableController() method, call within here?
-	// interrogate for device
-		// PCI config IDs
-		// functional behavior?
+	if (!provider || !score)
+		return 0;
 
-	pPCIDevice		= OSDynamicCast(IOPCIDevice, provider);
+	pPCIDevice	= OSDynamicCast(IOPCIDevice, provider);
+	if (!pPCIDevice)
+		return 0;
+
+	IOLog("%s::probe(%s, %ld)\n", getName(), provider->getName(), (long)*score);
+
 	UInt16	venID	= pPCIDevice->configRead16(kIOPCIConfigVendorID);					// 2
 	UInt16	devID	= pPCIDevice->configRead16(kIOPCIConfigDeviceID);					// 2
 	UInt16	subvenID= pPCIDevice->configRead16(kIOPCIConfigSubSystemVendorID);			// 2
@@ -162,12 +164,58 @@ IOService*	AsusIntelGMA3150FB::probe			(IOService* provider, SInt32* score)
 	IOLog("PCI dev:ven = [%04x:%04x]\n", devID, venID);
 	IOLog(" sub:subven = [%04x:%04x]\n", subID, subvenID);
 
+	// These comparisons are diagnostic only. IOKit's actual service matching
+	// is still controlled by the IOPCIPrimaryMatch personality in Info.plist.
+	bool isIntelVendor = (venID == 0x8086);
+	bool isObservedGMA3150Function = isIntelVendor &&
+		(devID == 0xa011 || devID == 0xa012);
+	bool matchesObservedAsusSubsystem = (subvenID == 0x1043 && subID == 0x83ac);
+	bool matchesConfiguredPersonalityID = isIntelVendor &&
+		(devID == 0xa001 || devID == 0xa002 ||
+		 devID == 0xa011 || devID == 0xa012);
+
+	IOLog("[%04x:%04x] Intel vendor check: %s; observed GMA3150 function (a011/a012): %s\n",
+		devID, venID, isIntelVendor ? "yes" : "no",
+		isObservedGMA3150Function ? "yes" : "no");
+	IOLog("[%04x:%04x] ASUS subsystem check [1043:83ac]: %s; configured personality ID: %s\n",
+		devID, venID, matchesObservedAsusSubsystem ? "yes" : "no",
+		matchesConfiguredPersonalityID ? "yes" : "no");
+
+	// Diagnostic only: this is the ID comparison observed in the installed
+	// Apple GMA 950 accelerator's probe, not a match rule for this service.
+	UInt32 primaryID = pPCIDevice->configRead32(kIOPCIConfigVendorID);
+	bool appleProbeIDMatch = (primaryID == 0x27728086U || primaryID == 0x27a28086U);
+	IOLog("[%04x:%04x] PCI primary ID = %08lx; Apple GMA 950 probe ID check: %s\n",
+		devID, venID, (unsigned long)primaryID,
+		appleProbeIDMatch ? "match" : "no match");
+
+	// Inspect BAR resource descriptors without mapping or modifying the GPU.
+	// The secondary PCI function may legitimately lack some of these BARs.
+	const UInt8 barRegisters[] = {
+		kIOPCIConfigBaseAddress0, kIOPCIConfigBaseAddress2,
+		kIOPCIConfigBaseAddress3
+	};
+	for (unsigned int i = 0; i < sizeof(barRegisters) / sizeof(barRegisters[0]); ++i)
+	{
+		IODeviceMemory* resource = pPCIDevice->getDeviceMemoryWithRegister(barRegisters[i]);
+		if (resource)
+		{
+			IOLog("[%04x:%04x] BAR register 0x%02x: %llu bytes @ 0x%llx\n",
+				devID, venID, (unsigned int)barRegisters[i],
+				(unsigned long long)resource->getLength(),
+				(unsigned long long)resource->getPhysicalAddress());
+		}
+		else
+		{
+			IOLog("[%04x:%04x] BAR register 0x%02x: no memory descriptor\n",
+				devID, venID, (unsigned int)barRegisters[i]);
+		}
+	}
+
 	printPCIConfigRegs	(pPCIDevice);
 	enumerateMemRegions	(pPCIDevice);
 
-	// failure
-	// success
-	score	= 0;
+	// Keep the score supplied by IOKit; the personality already sets the probe score.
 	return	this;
 }
 
@@ -188,40 +236,13 @@ void		AsusIntelGMA3150FB::printPCIConfigRegs(IOPCIDevice* pPCIDevice)
 	UInt8	latencyTimer	= pPCIDevice->configRead8(kIOPCIConfigLatencyTimer);		// 1
 	UInt8	headerType		= pPCIDevice->configRead8(kIOPCIConfigHeaderType);			// 1
 
-	//		MMADR	Memory-Mapped Range Address
-	UInt32	mmadr	= pPCIDevice->configRead32(kIOPCIConfigBaseAddress0);				// 4
-	UInt32	mm_mba	= mmadr & 0xfff80000;	// [31:19]	memory base address
-	UInt16	mm_adm	= 0x0000;				// [18: 4]	512KB address range
-	UInt8	mm_prefmem = 0x0;				// [ 3]		not prefetchable
-	UInt8	mm_memtyp = 0x00;				// [ 2: 1]	32-bit addr
-	UInt8	mm_mios	= 0x0;					// [ 0]		memory space
-	//		these are the expected hardwired values of 0s, but the actual register bits
-	//		should ideally be checked against expected values for rigor
-	
-	//		IOBAR	Input/Output Base Address
-	UInt32	iobar	= pPCIDevice->configRead32(kIOPCIConfigBaseAddress1);				// 4
-	UInt32	io_mba	= iobar & 0xffff0000;	// [31:16]	memory base address
-	UInt16	io_adm	= 0x0000;				// [15: 3]	512KB address range
-	UInt8	io_memtyp = 0x00;				// [ 2: 1]	32-bit addr
-	UInt8	io_mios	= 0x1;					// [ 1]		IO space
+	// Record the raw BAR values. Use IOPCIDevice's resource descriptors for
+	// region sizes and mapped addresses instead of inferring BAR masks here.
+	UInt32	mmadr	= pPCIDevice->configRead32(kIOPCIConfigBaseAddress0);
+	UInt32	iobar	= pPCIDevice->configRead32(kIOPCIConfigBaseAddress1);
+	UInt32	gmadr	= pPCIDevice->configRead32(kIOPCIConfigBaseAddress2);
+	UInt32	gttadr	= pPCIDevice->configRead32(kIOPCIConfigBaseAddress3);
 
-	//		GMADR	Graphics Memory Range Address (primary frame buffer?)
-	UInt32	gmadr	= pPCIDevice->configRead32(kIOPCIConfigBaseAddress2);				// 4
-	//UInt32	gm_mba	= mmadr & 0xf0000000;	// [31:29]	memory base address (RW)
-	//UInt32	gm_adm	= 0x0000;				// [28: 4]	512MB range (512ADMSK)
-	UInt32	gm_mba	= mmadr & 0xf0000000;	// [31:28]	memory base address (RW)
-	UInt32	gm_adm	= 0x0000;				// [27: 4]	256MB range (256ADMSK)
-	UInt8	gm_prefmem = 0x1;				// [ 3]		prefetchable
-	UInt8	gm_memtyp = 0x00;				// [ 2: 1]	32-bit addr
-	UInt8	gm_mios	= 0x0;					// [ 0]		memory space
-
-	//		GTTADR	Graphics Translation Table Range Address
-	UInt32	gttadr	= pPCIDevice->configRead32(kIOPCIConfigBaseAddress3);				// 4
-	UInt16	gt_mba	= mmadr & 0xfff00000;	// [31:20]	memory base address
-	UInt16	gt_adm	= 0x0000;				// [19: 4]	1MB address range
-	UInt8	gt_prefmem = 0x0;				// [ 3]		not prefetchable
-	UInt8	gt_memtyp = 0x00;				// [ 2: 1]	32-bit addr
-	UInt8	gt_mios	= 0x0;					// [ 0]		memory space
 
 	UInt32	cardBusCISPtr	= pPCIDevice->configRead32(kIOPCIConfigCardBusCISPtr);		// 4
 	UInt32	rom				= pPCIDevice->configRead32(kIOPCIConfigExpansionROMBase);	// 4
@@ -241,13 +262,14 @@ void		AsusIntelGMA3150FB::printPCIConfigRegs(IOPCIDevice* pPCIDevice)
 	IOLog("[%04x:%04x] Latency Timer    = %02x\n", devID, venID, latencyTimer);
 	IOLog("[%04x:%04x] Header Type      = %02x\n", devID, venID, headerType);
 	IOLog("[%04x:%04x] IO Memory Region Address Registers\n", devID, venID);
-	IOLog("[%04x:%04x] Memory Mapped IO =         :%08x\n", devID, venID, mmadr);
-	IOLog("[%04x:%04x] IO Space         =         :%08x\n", devID, venID, iobar);
-	IOLog("[%04x:%04x] Gfx Memory Range =         :%08x\n", devID, venID, gmadr);
-	IOLog("[%04x:%04x] Gfx Translt Tbl  =         :%08x\n", devID, venID, gttadr);
-	IOLog("[%04x:%04x] CardBus CIS Addr =         :%08x\n", devID, venID, cardBusCISPtr);
-	IOLog("[%04x:%04x] Expansion ROM Adr=         :%08x\n", devID, venID, rom);
-	IOLog("[%04x:%04x] Capabilities Ptr = %08x:%08x\n", devID, venID, capAddrHigh, capAddrLow);
+	IOLog("[%04x:%04x] Memory Mapped IO =         :%08lx\n", devID, venID, (unsigned long)mmadr);
+	IOLog("[%04x:%04x] IO Space         =         :%08lx\n", devID, venID, (unsigned long)iobar);
+	IOLog("[%04x:%04x] Gfx Memory Range =         :%08lx\n", devID, venID, (unsigned long)gmadr);
+	IOLog("[%04x:%04x] Gfx Translt Tbl  =         :%08lx\n", devID, venID, (unsigned long)gttadr);
+	IOLog("[%04x:%04x] CardBus CIS Addr =         :%08lx\n", devID, venID, (unsigned long)cardBusCISPtr);
+	IOLog("[%04x:%04x] Expansion ROM Adr=         :%08lx\n", devID, venID, (unsigned long)rom);
+	IOLog("[%04x:%04x] Capabilities Ptr = %08lx:%08lx\n", devID, venID,
+		(unsigned long)capAddrHigh, (unsigned long)capAddrLow);
 	IOLog("[%04x:%04x] Interrupt Line   = %d\n", devID, venID, intLine);
 	IOLog("[%04x:%04x] Interrupt Pin    = %d\n", devID, venID, intPin);
 	IOLog("[%04x:%04x] Minimum Grant    = %d\n", devID, venID, minGrant);
@@ -270,11 +292,14 @@ void		AsusIntelGMA3150FB::enumerateMemRegions(IOPCIDevice* pPCIDevice)
 			UInt64	addr	= memDesc->getPhysicalAddress();
 			UInt32	addrLow	= (UInt32)(addr);
 			UInt32	addrHigh= (UInt32)(addr >> 32);
-			IOLog("[%04x:%04x] region %u: %12llu bytes @ %08x:%08x\n",
-				devID, venID, i, memDesc->getLength(), addrHigh, addrLow);
+			IOLog("[%04x:%04x] region %lu: %12llu bytes @ %08lx:%08lx\n",
+				devID, venID, (unsigned long)i,
+				(unsigned long long)memDesc->getLength(),
+				(unsigned long)addrHigh, (unsigned long)addrLow);
 #else
-			IOLog("[%04x:%04x] region %lu: %12lu bytes @ %08x\n",
-				devID, venID, i, memDesc->getLength(), memDesc->getPhysicalAddress());
+			IOLog("[%04x:%04x] region %lu: %12lu bytes @ %08lx\n",
+				devID, venID, (unsigned long)i, (unsigned long)memDesc->getLength(),
+				(unsigned long)memDesc->getPhysicalAddress());
 #endif
 		}
 	}
@@ -415,6 +440,7 @@ IOReturn	AsusIntelGMA3150FB::getInformationForDisplayMode(IODisplayModeID displa
 {
 
 }
+
 {
 
 }
