@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleDevelopmentRegion</key>
+    <string>English</string>
+    <key>CFBundleExecutable</key>
+    <string>${EXECUTABLE_NAME}</string>
+    <key>CFBundleIdentifier</key>
+    <string>net.NOSX.driver.GMA3150FramebufferPrototype</string>
+    <key>CFBundleInfoDictionaryVersion</key>
+    <string>6.0</string>
+    <key>CFBundleName</key>
+    <string>${PRODUCT_NAME}</string>
+    <key>CFBundlePackageType</key>
+    <string>KEXT</string>
+    <key>CFBundleVersion</key>
+    <string>1</string>
+    <key>IOKitPersonalities</key>
+    <dict>
+        <key>GMA3150FramebufferPrototype</key>
+        <dict>
+            <key>CFBundleIdentifier</key>
+            <string>net.NOSX.driver.GMA3150FramebufferPrototype</string>
+            <key>IOClass</key>
+            <string>GMA3150FramebufferPrototype</string>
+            <key>IOProviderClass</key>
+            <string>IOPCIDevice</string>
+            <key>IOPCIPrimaryMatch</key>
+            <string>0xa0118086</string>
+            <key>IOPCIClassMatch</key>
+            <string>0x03000000&amp;0xff000000</string>
+            <key>IOMatchCategory</key>
+            <string>IOFramebuffer</string>
+            <key>IOProbeScore</key>
+            <integer>21000</integer>
+        </dict>
+    </dict>
+    <key>OSBundleLibraries</key>
+    <dict>
+        <key>com.apple.iokit.IOGraphicsFamily</key>
+        <string>1.3</string>
+        <key>com.apple.iokit.IOPCIFamily</key>
+        <string>1.1</string>
+        <key>com.apple.kpi.iokit</key>
+        <string>8.0.0</string>
+        <key>com.apple.kpi.libkern</key>
+        <string>8.0.0</string>
+        <key>com.apple.kpi.mach</key>
+        <string>8.0.0</string>
+    </dict>
+</dict>
+</plist>

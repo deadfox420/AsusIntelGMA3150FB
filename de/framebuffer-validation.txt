@@ -1,0 +1,2 @@
+No kernel file specified; using running kernel for linking.
+/Volumes/snow/users/administrator/desktop/GMA3150FramebufferPrototype.kext appears to be loadable (including linkage for on-disk libraries).
