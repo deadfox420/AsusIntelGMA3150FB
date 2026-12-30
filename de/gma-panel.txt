@@ -1,0 +1,16 @@
++-o AppleDisplay  <class AppleDisplay, id 0x1000002c3, registered, matched, active, busy 0 (9 ms), retain 7>
+    {
+      "IOProbeScore" = 2000
+      "CFBundleIdentifier" = "com.apple.iokit.IOGraphicsFamily"
+      "IOProviderClass" = "IODisplayConnect"
+      "IOClass" = "AppleDisplay"
+      "IOMatchCategory" = "IODefaultMatchCategory"
+      "IODisplayParameters" = {"rgsc"={"min"=0,"max"=65536,"value"=65536},"ggsc"={"min"=0,"max"=65536,"value"=65536},"bgsc"={"min"=0,"max"=65536,"value"=65536}}
+      "DisplayVendorID" = 1970170734
+      "IOPowerManagement" = {"DevicePowerState"=3,"CurrentPowerState"=3}
+      "IODisplayConnectFlags" = <00000000>
+      "DisplayProductID" = 1815
+      "IODisplayPrefsKey" = "IOService:/AppleACPIPlatformExpert/PCI0@0/AppleACPIPCI/VGA@2/.Display_boot/display0/AppleDisplay-756e6b6e-717"
+    }
+    
+

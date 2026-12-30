@@ -1,0 +1,97 @@
+ree pages and 18664 wired pages
+standard timeslicing quantum is 10000 us
+mig_table_max_displ = 73
+AppleACPICPU: ProcessorId=1 LocalApicId=0 Enabled
+AppleACPICPU: ProcessorId=2 LocalApicId=1 Enabled
+calling mpo_policy_init for Quarantine
+Security policy loaded: Quarantine policy (Quarantine)
+calling mpo_policy_init for Sandbox
+Security policy loaded: Seatbelt sandbox policy (Sandbox)
+calling mpo_policy_init for TMSafetyNet
+Security policy loaded: Safety net for Time Machine (TMSafetyNet)
+Copyright (c) 1982, 1986, 1989, 1991, 1993
+	The Regents of the University of California. All rights reserved.
+
+MAC Framework successfully initialized
+using 10485 buffer headers and 4096 cluster IO buffer headers
+IOAPIC: Version 0x20 Vectors 64:87
+ACPI: System State [S0 S3 S4 S5] (S3)
+PFM64 0x10000000, 0xf0000000
+[ PCI configuration begin ]
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+PCI configuration changed (bridge=5 device=0 cardbus=0)
+[ PCI configuration end, bridges 5 devices 14 ]
+RTC: Only single RAM bank (128 bytes)
+AppleIntelCPUPowerManagement: (built 16:44:45 Jun  7 2011) initialization complete
+mbinit: done (64 MB memory set for mbuf pool)
+netkas presents fakesmc, a kext which emulates smc device
+From path: "uuid", 
+Waiting for boot volume with UUID 2CFA1C90-ACDF-3C1A-89F2-686DAFCF5252
+Waiting on <dict ID="0"><key>IOProviderClass</key><string ID="1">IOResources</string><key>IOResourceMatch</key><string ID="2">boot-uuid-media</string></dict>
+Unable to detect alps
+com.apple.AppleFSCompressionTypeZlib kmod start
+com.apple.AppleFSCompressionTypeZlib load succeeded
+ApplePS2Controller: Timed out on keyboard input stream.
+ApplePS2Controller: Timed out on keyboard input stream.
+ApplePS2Controller: Timed out on keyboard input stream.
+AppleIntelCPUPowerManagementClient: ready
+ApplePS2Controller: Timed out on keyboard input stream.
+ApplePS2Touchpad: Elantech touhcpad version 255.255.255
+ApplePS2Touchpad: Elantech touhcpad version 2
+ApplePS2Touchpad: Register 0x10: 255
+ApplePS2Touchpad: Register 0x11: 255
+Got boot device = IOService:/AppleACPIPlatformExpert/PCI0@0/AppleACPIPCI/IDE1@1F,2/AppleAHCI/CHN0@0/IOAHCIDevice@0/AppleAHCIDiskDriver/IOAHCIBlockStorageDevice/IOBlockStorageDriver/ST9320325AS Media/IOFDiskPartitionScheme/Untitled 1@1
+BSD root: disk0s1, major 14, minor 2
+jnl: unknown-dev: replay_journal: from: 5119488 to: 1872384 (joffset 0xba5000)
+ApplePS2Touchpad: Register 0x20: 255
+ApplePS2Touchpad: Register 0x21: 255
+ApplePS2Touchpad: Register 0x22: 255
+ApplePS2Touchpad: Register 0x23: 255
+ApplePS2Touchpad: Register 0x24: 255
+ApplePS2Touchpad: Register 0x25: 255
+ApplePS2Touchpad: Register 0x26: 255
+ApplePS2Touchpad: Found and Elantech touchpad
+ApplePS2Touchpad: Synaptics capabilities query result 0x00, 0x02, 0x64.
+jnl: unknown-dev: journal replay done.
+hfs: Removed 2 orphaned / unlinked files and 0 directories 
+AtherosL1cEthernet: Ethernet address 54:04:a6:29:9e:9e
+systemShutdown false
+Waiting for DSMOS...
+NTFS driver 3.4 [Flags: R/W].
+NTFS volume name , version 3.1.
+GMA3150FramebufferPrototype: PCI 8086:a011, score 21000
+GMA3150FramebufferPrototype: BAR 0x10: 524288 bytes at 0xf7e00000
+GMA3150FramebufferPrototype: BAR 0x18: 268435456 bytes at 0xd0000000
+GMA3150FramebufferPrototype: BAR 0x1c: 1048576 bytes at 0xf7d00000
+GMA3150FramebufferPrototype: diagnostic probe only; declining match
+** AppleSMBusPCI::start failed to get acpi path for provider
+Atheros: mac 192.2 phy 14.0 radio 12.0
+AirPort_AthrFusion21: Ethernet address 74:2f:68:ec:78:3e
+IO80211Controller::dataLinkLayerAttachComplete():  adding AppleEFINVRAM notification
+ATHR: unknown locale: 60
+AirPort: Link Down on en0. Reason 1 (Unspecified).
+setWOW_PARAMETERS:wowevents = 2(1)
+Previous Shutdown Cause: 0
+Controller: Intel 82801G (vendor ID: 8086, device ID: 27d8)
+Recsel fails src=010001c0 oss=00000020
+Recsel fails src=010001c0 oss=00000200
+DSMOS has arrived
+display: Not usable
+Finder (map: 0x26ad334) triggered DYLD shared region unnest for map: 0x26ad334, region 0x7fff83400000->0x7fff83600000. While not abnormal for debuggers, this increases system memory footprint until the target exits.

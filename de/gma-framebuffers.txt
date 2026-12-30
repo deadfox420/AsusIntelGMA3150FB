@@ -1,0 +1,136 @@
++-o .Display_boot  <class IONDRVFramebuffer, id 0x100000254, registered, matched, active, busy 0 (2874 ms), retain 12>
+  | {
+  |   "IOClass" = "IONDRVFramebuffer"
+  |   "IOFBConfig" = {"IOFB0Hz"=Yes,"IOFBModes"=({"ID"=100,"AID"=896478236,"DM"=<000400005802000000000000000000000300000000000000000000000000000000000000>,"DF"=3}),"dims"=<ffffffffffffffff0000000000000000>}
+  |   "IOPMStrictTreeOrder" = Yes
+  |   "IOFBGammaWidth" = 8
+  |   "IOPowerManagement" = {"ChildrenPowerState"=2,"CurrentPowerState"=2,"ChildProxyPowerState"=2,"DriverPowerState"=1}
+  |   "IOProviderClass" = "IOPCIDevice"
+  |   "IOFramebufferOpenGLIndex" = 0
+  |   "IOFBCursorInfo" = ()
+  |   "IOFBWaitCursorFrames" = 15
+  |   "IOProbeScore" = 20000
+  |   "IOFBTransform" = 0
+  |   "IONameMatch" = "display"
+  |   "graphic-options" = 0
+  |   "IOFBMemorySize" = 2457600
+  |   "IOFBGammaHeaderSize" = 12
+  |   "IOMatchCategory" = "IOFramebuffer"
+  |   "CFBundleIdentifier" = "com.apple.iokit.IONDRVSupport"
+  |   "IONameMatched" = "display"
+  |   "IODisplayParameters" = "IOFramebufferParameterHandler is not serializable"
+  |   "IONDRVFramebufferGeneration" = <0200000002000000>
+  |   "IOGeneralInterest" = "IOCommand is not serializable"
+  |   "IOFBWaitCursorPeriod" = 33333333
+  |   "IOFBProbeOptions" = 1
+  |   "IOFBGammaCount" = 256
+  | }
+  | 
+  +-o AppleMCCSControlModule  <class AppleMCCSControlModule, id 0x100000273, registered, matched, active, busy 0 (31 ms), retain 5>
+  | | {
+  | |   "IOProbeScore" = 0
+  | |   "CFBundleIdentifier" = "com.apple.driver.AppleMCCSControl"
+  | |   "IOMatchCategory" = "AppleMCCSControlModule"
+  | |   "IOClass" = "AppleMCCSControlModule"
+  | |   "IOProviderClass" = "IOFramebuffer"
+  | |   "IOKitDebug" = 0
+  | |   "IOUserClientClass" = "AppleMCCSUserClient"
+  | |   "IOResourceMatch" = "IOKit"
+  | | }
+  | | 
+  | +-o AppleMCCSParameterHandler  <class AppleMCCSParameterHandler, id 0x100000278, registered, matched, active, busy 0 (10 ms), retain 4>
+  |     {
+  |       "IOProbeScore" = 0
+  |       "CFBundleIdentifier" = "com.apple.driver.AppleMCCSControl"
+  |       "IOProviderClass" = "AppleMCCSControlModule"
+  |       "IOClass" = "AppleMCCSParameterHandler"
+  |       "IOMatchCategory" = "IODisplayParameters"
+  |       "IOKitDebug" = 0
+  |       "IOResourceMatch" = "IOKit"
+  |     }
+  |     
+  +-o AppleUpstreamUserClientDriver  <class AppleUpstreamUserClientDriver, id 0x100000274, registered, matched, active, busy 0 (5 ms), retain 4>
+  |   {
+  |     "IOProbeScore" = 0
+  |     "CFBundleIdentifier" = "com.apple.driver.AppleUpstreamUserClient"
+  |     "IOProviderClass" = "IOFramebuffer"
+  |     "IOClass" = "AppleUpstreamUserClientDriver"
+  |     "IOMatchCategory" = "AppleUpstreamUserClientDriver"
+  |     "IOUserClientClass" = "AppleUpstreamUserClient"
+  |     "IOResourceMatch" = "IOKit"
+  |   }
+  |   
+  +-o display0  <class IODisplayConnect, id 0x1000002c1, registered, matched, active, busy 0 (18 ms), retain 5>
+  | | {
+  | | }
+  | | 
+  | +-o AppleDisplay  <class AppleDisplay, id 0x1000002c3, registered, matched, active, busy 0 (9 ms), retain 7>
+  |     {
+  |       "IOProbeScore" = 2000
+  |       "CFBundleIdentifier" = "com.apple.iokit.IOGraphicsFamily"
+  |       "IOProviderClass" = "IODisplayConnect"
+  |       "IOClass" = "AppleDisplay"
+  |       "IOMatchCategory" = "IODefaultMatchCategory"
+  |       "IODisplayParameters" = {"rgsc"={"min"=0,"max"=65536,"value"=65536},"ggsc"={"min"=0,"max"=65536,"value"=65536},"bgsc"={"min"=0,"max"=65536,"value"=65536}}
+  |       "DisplayVendorID" = 1970170734
+  |       "IOPowerManagement" = {"DevicePowerState"=3,"CurrentPowerState"=3}
+  |       "IODisplayConnectFlags" = <00000000>
+  |       "DisplayProductID" = 1815
+  |       "IODisplayPrefsKey" = "IOService:/AppleACPIPlatformExpert/PCI0@0/AppleACPIPCI/VGA@2/.Display_boot/display0/AppleDisplay-756e6b6e-717"
+  |     }
+  |     
+  +-o IOFramebufferUserClient  <class IOFramebufferUserClient, id 0x1000002c5, !registered, !matched, active, busy 0, retain 5>
+      {
+        "IOUserClientCreator" = "pid 96, WindowServer"
+      }
+      
+
++-o IONDRVFramebuffer  <class IONDRVFramebuffer, id 0x100000251, registered, matched, active, busy 0 (2861 ms), retain 7>
+  | {
+  |   "IOProbeScore" = 20000
+  |   "CFBundleIdentifier" = "com.apple.iokit.IONDRVSupport"
+  |   "IOMatchCategory" = "IOFramebuffer"
+  |   "IOClass" = "IONDRVFramebuffer"
+  |   "IOProviderClass" = "IOPCIDevice"
+  |   "IONDRVFramebufferGeneration" = <0200000002000000>
+  |   "IONameMatch" = "display"
+  |   "IOPowerManagement" = {"CurrentPowerState"=0}
+  |   "IONameMatched" = "display"
+  |   "IOPMStrictTreeOrder" = Yes
+  | }
+  | 
+  +-o AppleMCCSControlModule  <class AppleMCCSControlModule, id 0x100000275, registered, matched, active, busy 0 (11 ms), retain 5>
+  | | {
+  | |   "IOProbeScore" = 0
+  | |   "CFBundleIdentifier" = "com.apple.driver.AppleMCCSControl"
+  | |   "IOMatchCategory" = "AppleMCCSControlModule"
+  | |   "IOClass" = "AppleMCCSControlModule"
+  | |   "IOProviderClass" = "IOFramebuffer"
+  | |   "IOKitDebug" = 0
+  | |   "IOUserClientClass" = "AppleMCCSUserClient"
+  | |   "IOResourceMatch" = "IOKit"
+  | | }
+  | | 
+  | +-o AppleMCCSParameterHandler  <class AppleMCCSParameterHandler, id 0x100000277, registered, matched, active, busy 0 (5 ms), retain 4>
+  |     {
+  |       "IOProbeScore" = 0
+  |       "CFBundleIdentifier" = "com.apple.driver.AppleMCCSControl"
+  |       "IOProviderClass" = "AppleMCCSControlModule"
+  |       "IOClass" = "AppleMCCSParameterHandler"
+  |       "IOMatchCategory" = "IODisplayParameters"
+  |       "IOKitDebug" = 0
+  |       "IOResourceMatch" = "IOKit"
+  |     }
+  |     
+  +-o AppleUpstreamUserClientDriver  <class AppleUpstreamUserClientDriver, id 0x100000276, registered, matched, active, busy 0 (9 ms), retain 4>
+      {
+        "IOProbeScore" = 0
+        "CFBundleIdentifier" = "com.apple.driver.AppleUpstreamUserClient"
+        "IOProviderClass" = "IOFramebuffer"
+        "IOClass" = "AppleUpstreamUserClientDriver"
+        "IOMatchCategory" = "AppleUpstreamUserClientDriver"
+        "IOUserClientClass" = "AppleUpstreamUserClient"
+        "IOResourceMatch" = "IOKit"
+      }
+      
+

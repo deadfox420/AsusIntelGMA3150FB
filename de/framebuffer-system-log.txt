@@ -1,0 +1,11 @@
+Dec 29 00:48:51 mac-admin sudo[667]: administrator : TTY=ttys000 ; PWD=/Users/administrator/Desktop ; USER=root ; COMMAND=/usr/bin/kextutil -n -t -arch i386 /Volumes/JINNLIVEUSB/da project/Framebuffer/build/Debug/GMA3150FramebufferPrototype.kext
+Dec 29 00:49:43 mac-admin sudo[675]: administrator : TTY=ttys000 ; PWD=/Users/administrator/Desktop ; USER=root ; COMMAND=/usr/sbin/chown -R root:wheel GMA3150FramebufferPrototype.kext/
+Dec 29 00:49:56 mac-admin sudo[679]: administrator : TTY=ttys000 ; PWD=/Users/administrator/Desktop ; USER=root ; COMMAND=/bin/chmod -R go-w GMA3150FramebufferPrototype.kext/
+Dec 29 00:50:00 mac-admin sudo[681]: administrator : TTY=ttys000 ; PWD=/Users/administrator/Desktop ; USER=root ; COMMAND=/usr/bin/kextutil -n -t -arch i386 /Volumes/JINNLIVEUSB/da project/Framebuffer/build/Debug/GMA3150FramebufferPrototype.kext
+Dec 29 00:50:48 mac-admin sudo[702]: administrator : TTY=ttys000 ; PWD=/Users/administrator/Desktop ; USER=root ; COMMAND=/usr/bin/kextutil -n -t -arch i386 /Volumes/JINNLIVEUSB/da project/Framebuffer/build/Debug/GMA3150FramebufferPrototype.kext
+Dec 29 00:51:47 mac-admin sudo[715]: administrator : TTY=ttys000 ; PWD=/Users/administrator/Desktop ; USER=root ; COMMAND=/usr/bin/kextutil -n -t -arch i386 /Volumes/snow/users/administrator/desktop/GMA3150FramebufferPrototype.kext
+Dec 29 00:54:03 mac-admin sudo[737]: administrator : TTY=ttys000 ; PWD=/Users/administrator/Desktop ; USER=root ; COMMAND=/usr/bin/kextutil -t -arch i386 GMA3150FramebufferPrototype.kext/
+Dec 29 00:54:15 mac-admin sudo[738]: administrator : TTY=ttys000 ; PWD=/Users/administrator/Desktop ; USER=root ; COMMAND=/usr/bin/kextutil -v 6 -arch i386 GMA3150FramebufferPrototype.kext/
+Dec 29 00:59:47 mac-admin sudo[795]: administrator : TTY=ttys000 ; PWD=/Users/administrator ; USER=root ; COMMAND=/usr/bin/kextutil -t /Users/administrator/Desktop/GMA3150FramebufferPrototype.kext
+Dec 29 01:05:11 mac-admin sudo[888]: administrator : TTY=ttys000 ; PWD=/Users/administrator ; USER=root ; COMMAND=/usr/bin/grep -i GMA3150FramebufferPrototype /var/log/system.log
+Dec 29 01:05:52 mac-admin sudo[908]: administrator : TTY=ttys000 ; PWD=/Users/administrator ; USER=root ; COMMAND=/usr/bin/grep -i GMA3150FramebufferPrototype /var/log/system.log

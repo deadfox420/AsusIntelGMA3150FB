@@ -1,0 +1,70 @@
+mac-admin:~ administrator$ sudo dmesg
+Password:
+r 0x22: 255
+ApplePS2Touchpad: Register 0x23: 255
+ApplePS2Touchpad: Register 0x24: 255
+ApplePS2Touchpad: Register 0x25: 255
+ApplePS2Touchpad: Register 0x26: 255
+ApplePS2Touchpad: Found and Elantech touchpad
+ApplePS2Touchpad: Synaptics capabilities query result 0x00, 0x02, 0x64.
+jnl: unknown-dev: journal replay done.
+hfs: Removed 4 orphaned / unlinked files and 0 directories 
+Waiting for DSMOS...
+systemShutdown false
+AtherosL1cEthernet: Ethernet address 54:04:a6:29:9e:9e
+NTFS driver 3.4 [Flags: R/W].
+NTFS volume name , version 3.1.
+NTFS-fs warning (device /dev/disk0s2, pid 66): ntfs_system_inodes_get(): $LogFile is not clean.  Will not be able to remount read-write.  Mount in Windows.
+** AppleSMBusPCI::start failed to get acpi path for provider
+Atheros: mac 192.2 phy 14.0 radio 12.0
+AirPort_AthrFusion21: Ethernet address 74:2f:68:ec:78:3e
+IO80211Controller::dataLinkLayerAttachComplete():  adding AppleEFINVRAM notification
+ATHR: unknown locale: 60
+AirPort: Link Down on en0. Reason 1 (Unspecified).
+setWOW_PARAMETERS:wowevents = 2(1)
+ATHR: unknown locale: 60
+Previous Shutdown Cause: 0
+GMA3150FramebufferPrototype: PCI 8086:a011, score 21000
+GMA3150FramebufferPrototype: BAR 0x10: 524288 bytes at 0xf7e00000
+GMA3150FramebufferPrototype: BAR 0x18: 268435456 bytes at 0xd0000000
+GMA3150FramebufferPrototype: BAR 0x1c: 1048576 bytes at 0xf7d00000
+GMA3150FramebufferPrototype: scanout sample matched on two reads; not synchronized with display owner
+GMA3150FramebufferPrototype: HTOTAL_A [0x60000] = 0x031f027f / 0x031f027f
+GMA3150FramebufferPrototype: HBLANK_A [0x60004] = 0x03170287 / 0x03170287
+GMA3150FramebufferPrototype: HSYNC_A [0x60008] = 0x02ef028f / 0x02ef028f
+GMA3150FramebufferPrototype: VTOTAL_A [0x6000c] = 0x020c01df / 0x020c01df
+GMA3150FramebufferPrototype: VBLANK_A [0x60010] = 0x020401e7 / 0x020401e7
+GMA3150FramebufferPrototype: VSYNC_A [0x60014] = 0x01eb01e9 / 0x01eb01e9
+GMA3150FramebufferPrototype: PIPESRC_A [0x6001c] = 0x027f01df / 0x027f01df
+GMA3150FramebufferPrototype: HTOTAL_B [0x61000] = 0x059003ff / 0x059003ff
+GMA3150FramebufferPrototype: HBLANK_B [0x61004] = 0x059003ff / 0x059003ff
+GMA3150FramebufferPrototype: HSYNC_B [0x61008] = 0x044f042f / 0x044f042f
+GMA3150FramebufferPrototype: VTOTAL_B [0x6100c] = 0x02790257 / 0x02790257
+GMA3150FramebufferPrototype: VBLANK_B [0x61010] = 0x02790257 / 0x02790257
+GMA3150FramebufferPrototype: VSYNC_B [0x61014] = 0x0260025a / 0x0260025a
+GMA3150FramebufferPrototype: PIPESRC_B [0x6101c] = 0x03ff0257 / 0x03ff0257
+GMA3150FramebufferPrototype: LVDS [0x61180] = 0xc0308300 / 0xc0308300
+GMA3150FramebufferPrototype: PIPECONF_A [0x70008] = 0x00000000 / 0x00000000
+GMA3150FramebufferPrototype: PIPECONF_B [0x71008] = 0x80000000 / 0x80000000
+GMA3150FramebufferPrototype: DSPACNTR [0x70180] = 0x00000000 / 0x00000000
+GMA3150FramebufferPrototype: DSPAADDR [0x70184] = 0x00000000 / 0x00000000
+GMA3150FramebufferPrototype: DSPASTRIDE [0x70188] = 0x00000000 / 0x00000000
+GMA3150FramebufferPrototype: DSPAPOS [0x7018c] = 0x00000000 / 0x00000000
+GMA3150FramebufferPrototype: DSPASIZE [0x70190] = 0x00000000 / 0x00000000
+GMA3150FramebufferPrototype: DSPBCNTR [0x71180] = 0x99000000 / 0x99000000
+GMA3150FramebufferPrototype: DSPBADDR [0x71184] = 0x00000000 / 0x00000000
+GMA3150FramebufferPrototype: DSPBSTRIDE [0x71188] = 0x00001000 / 0x00001000
+GMA3150FramebufferPrototype: DSPBPOS [0x7118c] = 0x00000000 / 0x00000000
+GMA3150FramebufferPrototype: DSPBSIZE [0x71190] = 0x025703ff / 0x025703ff
+GMA3150FramebufferPrototype: diagnostic probe only; declining match
+en0: 802.11d country code set to 'RU'.
+ATHR: unknown locale: 60
+en0: Supported channels 1 2 3 4 5 6 7 8 9 10 11 12 13
+Controller: Intel 82801G (vendor ID: 8086, device ID: 27d8)
+Recsel fails src=010001c0 oss=00000020
+Recsel fails src=010001c0 oss=00000200
+AirPort: Link Up on en0
+AirPort: RSN handshake complete on en0
+DSMOS has arrived
+display: Not usable
+Finder (map: 0x58fc0a4) triggered DYLD shared region unnest for map: 0x58fc0a4, region 0x7fff83400000->0x7fff83600000. While not abnormal for debuggers, this increases system memory footprint until the target exits.

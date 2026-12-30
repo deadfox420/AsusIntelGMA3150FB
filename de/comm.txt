@@ -1,0 +1,1 @@
+ioreg -lw0 -r -c AppleDisplay > ~/Desktop/gma-panel.txt

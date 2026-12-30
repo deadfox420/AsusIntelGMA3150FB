@@ -1,0 +1,20 @@
+Graphics/Displays:
+
+    Mobile GMA3150:
+
+      Chipset Model: Mobile GMA3150
+      Type: GPU
+      Bus: Built-In
+      VRAM (Total): 64 MB of Shared System Memory
+      Vendor: Intel (0x8086)
+      Device ID: 0xa011
+      Revision ID: 0x0000
+      Kernel Extension Info: No Kext Loaded
+      Displays:
+        Display:
+          Resolution: 1024 x 600
+          Pixel Depth: 32-Bit Color (ARGB8888)
+          Main Display: Yes
+          Mirror: Off
+          Online: Yes
+
